@@ -136,6 +136,7 @@
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     pkgs.pinentry_mac
   ] ++ [
+    unstable.devenv
     unstable.neovim
     unstable.nixpkgs-review
     unstable.ranger
