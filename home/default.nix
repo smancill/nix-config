@@ -19,7 +19,6 @@
     pkgs.bzip2
     pkgs.ccache
     pkgs.checkbashisms
-    pkgs.clang-analyzer
     pkgs.clang-tools
     pkgs.cloc
     pkgs.colordiff
@@ -85,7 +84,7 @@
     pkgs.nix-tree
     pkgs.nix-update
     pkgs.nix-zsh-completions
-    pkgs.nixfmt-rfc-style
+    pkgs.nixfmt
     pkgs.nmap
     pkgs.openssh
     pkgs.p7zip
@@ -101,7 +100,7 @@
     pkgs.pv
     pkgs.python3
     pkgs.python3Packages.ipython
-    pkgs.python3Packages.pipx
+    # pkgs.python3Packages.pipx
     pkgs.qpdf
     pkgs.rar
     pkgs.rename
@@ -129,7 +128,6 @@
     pkgs.wgetpaste
     pkgs.xz
     pkgs.yt-dlp
-    pkgs.zathura
     pkgs.zip
     pkgs.zsh-completions
     pkgs.zstd
@@ -142,6 +140,8 @@
     unstable.ranger
     unstable.ruff
     unstable.vim
+  ] ++ [
+    unstable.zathura
   ] ++ [
     pkgs.cdargs
     pkgs.git-diff-image
