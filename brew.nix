@@ -16,7 +16,7 @@
       "firefox"
       "google-chrome"
       "handbrake-app"
-      "intellij-idea-ce"
+      "intellij-idea"
       "iterm2"
       "jdownloader"
       "macvim-app"
@@ -27,10 +27,10 @@
       "syncthing-app"
       "the-unarchiver"
       "transmission"
+      "tuxera-ntfs"
       "xquartz"
       "yacreader"
     ] ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
-      "tuxera-ntfs"
     ] ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
       "calibre"
       "docker-desktop"
