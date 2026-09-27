@@ -137,6 +137,8 @@
     unstable.nixpkgs-review
     unstable.ranger
     unstable.ruff
+    unstable.tinymist
+    unstable.typst
     unstable.vim
   ] ++ [
     unstable.zathura
