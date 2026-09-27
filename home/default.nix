@@ -98,7 +98,7 @@
     pkgs.pv
     pkgs.python3
     pkgs.python3Packages.ipython
-    # pkgs.python3Packages.pipx
+    pkgs.python3Packages.pipx
     pkgs.qpdf
     pkgs.rar
     pkgs.rename
