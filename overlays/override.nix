@@ -125,6 +125,15 @@ let
   };
 in
 {
+  aspellWithDicts = final.symlinkJoin {
+    name = "aspellWithDicts-${final.aspell.version}";
+    paths = [
+      final.aspell
+      final.aspellDicts.en
+      final.aspellDicts.es
+    ];
+  };
+
   fzf = let orig = prev.fzf; in
     final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
       # Link binaries

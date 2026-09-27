@@ -11,9 +11,7 @@
     pkgs.ant
     pkgs.ascii
     pkgs.asciinema
-    pkgs.aspell
-    pkgs.aspellDicts.en
-    pkgs.aspellDicts.es
+    pkgs.aspellWithDicts
     pkgs.atool
     pkgs.bmon
     pkgs.bzip2
@@ -149,6 +147,21 @@
     pkgs.ran
     pkgs.ripme
   ];
+
+  # Aspell
+  home = {
+    file.".config/aspell/aspell.conf".text = ''
+      data-dir ${pkgs.aspellWithDicts}/lib/aspell
+      personal .local/share/aspell/<lang>.pws
+      repl .local/share/aspell/<lang>.prepl
+    '';
+
+    activation = {
+      create-aspell-data-dir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        mkdir -p ~/.local/share/aspell
+      '';
+    };
+  };
 
   # Direnv
   programs.direnv = {
