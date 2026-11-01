@@ -14,6 +14,7 @@
     pkgs.aspellWithDicts
     pkgs.atool
     pkgs.bmon
+    pkgs.brave
     pkgs.bzip2
     pkgs.ccache
     pkgs.checkbashisms
@@ -46,6 +47,7 @@
     pkgs.gnu-wrapped.tar
     pkgs.gnupg
     pkgs.gnuplot
+    pkgs.google-chrome
     pkgs.gopass
     pkgs.gradle
     pkgs.gradle-completion
@@ -58,6 +60,7 @@
     pkgs.hyperfine
     pkgs.imagemagick
     pkgs.iperf
+    pkgs.jetbrains.idea
     pkgs.jq
     pkgs.ledger
     pkgs.less
@@ -68,7 +71,9 @@
     pkgs.maven
     pkgs.mediainfo
     pkgs.meson
+    pkgs.mkvtoolnix
     pkgs.mpd
+    pkgs.mpv
     pkgs.mr
     pkgs.mypy
     pkgs.ncdu
@@ -90,6 +95,7 @@
     pkgs.pkgdiff
     pkgs.plantuml
     pkgs.pngquant
+    pkgs.proton-vpn
     pkgs.pstree
     pkgs.pv
     pkgs.python3
@@ -125,7 +131,11 @@
     pkgs.zsh-completions
     pkgs.zstd
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    pkgs.iterm2
     pkgs.pinentry_mac
+    pkgs.syncthing-macos
+    pkgs.the-unarchiver
+    pkgs.xquartz
   ] ++ [
     unstable.devenv
     unstable.neovim
@@ -136,7 +146,11 @@
     unstable.typst
     unstable.vim
   ] ++ [
+    unstable.sigil
+    unstable.yacreader
     unstable.zathura
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    unstable.alt-tab-macos
   ] ++ [
     pkgs.cdargs
     pkgs.git-diff-image
