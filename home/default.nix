@@ -114,7 +114,6 @@
     pkgs.stow
     pkgs.texlive-minimal
     pkgs.tig
-    pkgs.tmate
     pkgs.tmux
     pkgs.transmission_4
     pkgs.tree
