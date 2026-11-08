@@ -121,6 +121,7 @@
     pkgs.tree
     pkgs.universal-ctags
     pkgs.unzip
+    pkgs.uv
     pkgs.w3m
     pkgs.wdiff
     pkgs.wget
