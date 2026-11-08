@@ -154,7 +154,7 @@ in
           -e "s@command find @${final.findutils}/bin/find @" \
           -e "s@(command grep|grep( -[[:alpha:]]))@${final.gnugrep}/bin/grep\2@g" \
           -e "s@sed ([[:digit:]'-])@${final.gnused}/bin/sed \1@g" \
-          -e "s@awk (['-])@${final.gawk}/bin/awk \1@g" \
+          -e "s@__fzf_awk=awk@__fzf_awk=${final.gawk}/bin/awk@" \
           $out/share/fzf/*
 
       # Install shell integration
