@@ -17,18 +17,14 @@
     pkgs.bzip2
     pkgs.ccache
     pkgs.checkbashisms
-    pkgs.clang-tools
     pkgs.cloc
     pkgs.colordiff
     pkgs.cookiecutter
-    pkgs.cppcheck
-    pkgs.cscope
     pkgs.cuetools
     pkgs.diff-pdf
     pkgs.ditaa
     pkgs.doitlive
     pkgs.dos2unix
-    pkgs.doxygen
     pkgs.fd
     pkgs.ffmpeg-full
     pkgs.flac

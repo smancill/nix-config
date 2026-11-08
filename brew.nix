@@ -10,7 +10,6 @@
       "alt-tab"
       "balenaetcher"
       "chessx"
-      "cmake-app"
       "dropbox"
       "emacs-mac"
       "firefox"
