@@ -134,6 +134,34 @@ in
     ];
   };
 
+  atool = prev.atool.overrideAttrs (oldAttrs: {
+    patches = [
+      (final.fetchpatch {
+        url = "https://github.com/solsticedhiver/atool2/commit/d33619f67ea02b6121db443177542e3c3f431d5e.patch";
+        hash = "sha256-BKWII2JDMaCV55CY4qknRbWN1PnrYh8cncZ5YFjZVek=";
+      })
+      (final.fetchpatch {
+        url = "https://github.com/solsticedhiver/atool2/commit/6ab3ff5088590a7b22e0f57c3c651c3227c6425d.patch";
+        hash = "sha256-s9KNvZCbDMURPf63++xuH+Mt5ILRpJHO48KfpG7elhw=";
+      })
+    ];
+    postPatch = ''
+      substituteInPlace atool \
+          --replace-fail "'.'.''$::PROGRAM.'rc';" "'.config/'.''$::PROGRAM.'/'.''$::PROGRAM.'rc';"
+      '';
+    postInstall = ''
+      mkdir -p $out/etc
+      cat << EOF > $out/etc/atool.conf
+      path_cat ${final.coreutils}/bin/cat
+      path_diff ${final.diffutils}/bin/diff
+      path_find ${final.findutils}/bin/find
+      path_tar ${final.gnutar}/bin/tar
+      path_xargs ${final.findutils}/bin/xargs
+      EOF
+      '';
+    desktopItems = [];
+  });
+
   fzf = let orig = prev.fzf; in
     final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
       # Link binaries
