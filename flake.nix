@@ -2,11 +2,11 @@
   description = "nix-darwin system flake";
 
   inputs = {
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
-    home-manager-darwin.url = "github:nix-community/home-manager/release-26.05";
+    home-manager-darwin.url = "github:nix-community/home-manager/release-26.11";
     home-manager-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
   };
 

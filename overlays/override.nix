@@ -78,63 +78,61 @@ let
     };
 
   latexPackages = {
-    texlive = final.texlive.combine {
-      # https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/tex/texlive/pkgs.nix
-      # https://ctan.dcc.uchile.cl/systems/texlive/tlnet/tlpkg/texlive.tlpdb
-      inherit (final.texlive)
-        ## scheme-basic
-        collection-basic
-        collection-latex
+    # https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/tex/texlive/pkgs.nix
+    # https://ctan.dcc.uchile.cl/systems/texlive/tlnet/tlpkg/texlive.tlpdb
+    texlive = final.texliveSmall.withPackages(ps: with ps; [
+      ## scheme-basic
+      collection-basic
+      collection-latex
 
-        ## other collections
-        collection-latexrecommended
-        collection-metapost
-        collection-luatex
+      ## other collections
+      collection-latexrecommended
+      collection-metapost
+      collection-luatex
 
-        ## collection-binextra
-        chktex
-        latexmk
-        pdfjam
-        pdfcrop
+      ## collection-binextra
+      chktex
+      latexmk
+      pdfjam
+      pdfcrop
 
-        ## collection-fontsrecommended
-        courier
-        eurosym
-        helvetic
-        lm
-        lm-math
-        times
-        tipa
+      ## collection-fontsrecommended
+      courier
+      eurosym
+      helvetic
+      lm
+      lm-math
+      times
+      tipa
 
-        ## collection-langspanish
-        babel-spanish
-        hyphen-english
-        hyphen-spanish
+      ## collection-langspanish
+      babel-spanish
+      hyphen-english
+      hyphen-spanish
 
-        ## collection-latexextra
-        upquote
+      ## collection-latexextra
+      upquote
 
-        ## org-mode
-        capt-of
-        dvipng
-        dvisvgm
-        # framed
-        # fvextra
-        # minted
-        ulem
-        wrapfig
+      ## org-mode
+      capt-of
+      dvipng
+      dvisvgm
+      # framed
+      # fvextra
+      # minted
+      ulem
+      wrapfig
 
-        ## pandoc
-        # biblatex
-        physics
-        siunitx
-        framed
-        tabularray
-        # logreq
-        # titlesec
-        # preprint
-        ;
-    };
+      ## pandoc
+      # biblatex
+      physics
+      siunitx
+      framed
+      tabularray
+      # logreq
+      # titlesec
+      # preprint
+    ]);
   };
 in
 {
@@ -233,12 +231,80 @@ in
     ];
   });
 
-  ncdu = if final.stdenv.hostPlatform.isAarch64 then prev.ncdu else prev.ncdu_1;
-
   ranger = prev.ranger.overrideAttrs (oldAttrs: {
     patches = [
       ./patches/ranger/fix-mimetypes.patch
-      ./patches/ranger/fix-path-regex.patch
     ];
   });
+
+  zathura =
+    let
+      icons = final.fetchurl {
+        url = "https://raw.githubusercontent.com/homebrew-zathura/homebrew-zathura/refs/heads/master/zathura-brosasaki.icns";
+        hash = "sha256-gKXv8yRVISdh0OYXt1bo/MsQ/8B/4R6dFo0dU06wkFo=";
+      };
+    in
+    prev.zathuraPkgs.zathuraWrapper.overrideAttrs (oldAttrs: {
+      nativeBuildInputs = [
+        final.makeBinaryWrapper
+      ];
+      buildCommand = oldAttrs.buildCommand + ''
+        app=$out/Applications/zathura.app
+
+        mkdir -p $app/Contents/MacOS
+        mkdir -p $app/Contents/Resources
+
+        makeBinaryWrapper ${final.zathuraPkgs.zathura_core.bin}/bin/zathura $app/Contents/MacOS/zathura \
+            --prefix PATH ":" "${final.lib.makeBinPath [ final.file ]}" \
+            --prefix ZATHURA_PLUGINS_PATH : "$out/lib/zathura"
+
+        mkdir -p $out/bin
+        rm -f $out/bin/zathura
+        ln -s $app/Contents/MacOS/zathura $out/bin/zathura
+
+        cat << EOF > $app/Contents/Info.plist
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+            <dict>
+                <key>CFBundleName</key>
+                <string>zathura</string>
+                <key>CFBundleDisplayName</key>
+                <string>zathura</string>
+                <key>CFBundleIdentifier</key>
+                <string>com.pwmt.zathura</string>
+                <key>CFBundleVersion</key>
+                <string>${final.zathuraPkgs.zathura_core.version}</string>
+                <key>CFBundleDocumentTypes</key>
+                <array>
+                    <dict>
+                      <key>CFBundleTypeExtensions</key>
+                      <array>
+                          <string>pdf</string>
+                          <string>ps</string>
+                          <string>djvu</string>
+                          <string>cbr</string>
+                          <string>cbz</string>
+                      </array>
+                      <key>CFBundleTypeIconFile</key>
+                      <string>AppIcon</string>
+                      <key>CFBundleTypeName</key>
+                      <string>Documents</string>
+                      <key>CFBundleTypeRole</key>
+                      <string>Viewer</string>
+                    </dict>
+                </array>
+                <key>CFBundleExecutable</key>
+                <string>zathura</string>
+                <key>CFBundlePackageType</key>
+                <string>APPL</string>
+                <key>CFBundleIconFile</key>
+                <string>AppIcon</string>
+            </dict>
+        </plist>
+        EOF
+
+        cp ${icons} $app/Contents/Resources/AppIcon.icns
+      '';
+    });
 }

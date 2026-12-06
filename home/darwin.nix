@@ -6,7 +6,7 @@
 }:
 
 {
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.preferXdgDirectories = true;
 
@@ -27,12 +27,13 @@
     pkgs.colordiff
     pkgs.cookiecutter
     pkgs.cuetools
+    pkgs.devenv
     pkgs.diff-pdf
     pkgs.ditaa
     pkgs.doitlive
     pkgs.dos2unix
     pkgs.fd
-    pkgs.ffmpeg-full
+    pkgs.ffmpeg
     pkgs.flac
     pkgs.fzf
     pkgs.gcal
@@ -64,8 +65,8 @@
     pkgs.httpie
     pkgs.hyperfine
     pkgs.imagemagick
+    pkgs.intellij-idea
     pkgs.iperf
-    pkgs.jetbrains.idea
     pkgs.jq
     pkgs.ledger
     pkgs.less
@@ -89,6 +90,7 @@
     pkgs.nix-update
     pkgs.nix-zsh-completions
     pkgs.nixfmt
+    pkgs.nixpkgs-review
     pkgs.nmap
     pkgs.openssh
     pkgs.p7zip
@@ -107,14 +109,17 @@
     pkgs.python3Packages.ipython
     pkgs.python3Packages.pipx
     pkgs.qpdf
+    pkgs.ranger
     pkgs.rar
     pkgs.rename
     pkgs.ripgrep
     pkgs.rsync
+    pkgs.ruff
     pkgs.sc-im
     pkgs.sd
     pkgs.shellcheck
     pkgs.shntool
+    pkgs.sigil
     pkgs.srm
     pkgs.stgit
     pkgs.stockfish
@@ -132,35 +137,26 @@
     pkgs.wget
     pkgs.wgetpaste
     pkgs.xz
+    pkgs.yacreader
     pkgs.yt-dlp
+    pkgs.zathura
     pkgs.zip
     pkgs.zsh-completions
     pkgs.zstd
   ]
   ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     pkgs.iterm2
+    pkgs.alt-tab-macos
     pkgs.pinentry_mac
     pkgs.syncthing-macos
     pkgs.the-unarchiver
     pkgs.xquartz
   ]
   ++ [
-    unstable.devenv
     unstable.neovim
-    unstable.nixpkgs-review
-    unstable.ranger
-    unstable.ruff
     unstable.tinymist
     unstable.typst
     unstable.vim
-  ]
-  ++ [
-    unstable.sigil
-    unstable.yacreader
-    unstable.zathura
-  ]
-  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-    unstable.alt-tab-macos
   ]
   ++ [
     pkgs.cdargs
@@ -190,7 +186,7 @@
     enable = true;
     nix-direnv = {
       enable = true;
-      package = unstable.nix-direnv;
+      package = pkgs.nix-direnv;
     };
   };
 
