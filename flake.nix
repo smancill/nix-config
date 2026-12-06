@@ -10,65 +10,79 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, nix-darwin, home-manager, ... }:
-  let
-    overlays = [
-      (import ./overlays/local.nix)
-      (import ./overlays/override.nix)
-    ];
-    username = "smancill";
-  in
-  {
-    darwinConfigurations.macbook-pro-intel = nix-darwin.lib.darwinSystem {
-      system = "x86_64-darwin";
-      modules = [
-        ./darwin.nix
-        home-manager.darwinModules.home-manager {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.${username} = import ./home;
-          home-manager.extraSpecialArgs = {
-            unstable = import nixpkgs-unstable {
-              system = "x86_64-darwin";
-              overlays = [ (import ./overlays/unstable.nix) ];
-            };
-          };
-        }
-        ({
-          nixpkgs.overlays = overlays;
-          nixpkgs.config = { allowUnfree = true; };
-        })
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      nix-darwin,
+      home-manager,
+      ...
+    }:
+    let
+      overlays = [
+        (import ./overlays/local.nix)
+        (import ./overlays/override.nix)
       ];
-      specialArgs = {
-        inherit inputs username;
-        hostname = "tatooine";
+      username = "smancill";
+    in
+    {
+      darwinConfigurations.macbook-pro-intel = nix-darwin.lib.darwinSystem {
+        system = "x86_64-darwin";
+        modules = [
+          ./darwin.nix
+          home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.${username} = import ./home;
+            home-manager.extraSpecialArgs = {
+              unstable = import nixpkgs-unstable {
+                system = "x86_64-darwin";
+                overlays = [ (import ./overlays/unstable.nix) ];
+              };
+            };
+          }
+          ({
+            nixpkgs.overlays = overlays;
+            nixpkgs.config = {
+              allowUnfree = true;
+            };
+          })
+        ];
+        specialArgs = {
+          inherit inputs username;
+          hostname = "tatooine";
+        };
       };
-    };
 
-    darwinConfigurations.macbook-pro-m4 = nix-darwin.lib.darwinSystem {
-      system = "aarch64-darwin";
-      modules = [
-        ./darwin.nix
-        home-manager.darwinModules.home-manager {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.${username} = import ./home;
-          home-manager.extraSpecialArgs = {
-            unstable = import nixpkgs-unstable {
-              system = "aarch64-darwin";
-              overlays = [ (import ./overlays/unstable.nix) ];
+      darwinConfigurations.macbook-pro-m4 = nix-darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        modules = [
+          ./darwin.nix
+          home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.${username} = import ./home;
+            home-manager.extraSpecialArgs = {
+              unstable = import nixpkgs-unstable {
+                system = "aarch64-darwin";
+                overlays = [ (import ./overlays/unstable.nix) ];
+              };
             };
-          };
-        }
-        ({
-          nixpkgs.overlays = overlays;
-          nixpkgs.config = { allowUnfree = true; };
-        })
-      ];
-      specialArgs = {
-        inherit inputs username;
-        hostname = "mustafar";
+          }
+          ({
+            nixpkgs.overlays = overlays;
+            nixpkgs.config = {
+              allowUnfree = true;
+            };
+          })
+        ];
+        specialArgs = {
+          inherit inputs username;
+          hostname = "mustafar";
+        };
       };
     };
-  };
 }

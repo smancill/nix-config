@@ -1,5 +1,14 @@
-{ stdenv, lib, fetchFromGitHub, makeWrapper
-, git, imagemagick, exiftool, gnugrep, diffutils, colordiff
+{
+  stdenv,
+  lib,
+  fetchFromGitHub,
+  makeWrapper,
+  git,
+  imagemagick,
+  exiftool,
+  gnugrep,
+  diffutils,
+  colordiff,
 }:
 stdenv.mkDerivation {
   pname = "git-diff-image";

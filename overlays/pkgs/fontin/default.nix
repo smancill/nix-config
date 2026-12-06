@@ -1,4 +1,9 @@
-{ stdenvNoCC, lib, fetchurl, fetchzip }:
+{
+  stdenvNoCC,
+  lib,
+  fetchurl,
+  fetchzip,
+}:
 
 let
   fontin = fetchzip {
@@ -19,7 +24,10 @@ in
 stdenvNoCC.mkDerivation {
   name = "fontin-1";
 
-  srcs = [ fontin fontin-sans ];
+  srcs = [
+    fontin
+    fontin-sans
+  ];
   sourceRoot = ".";
 
   installPhase = ''

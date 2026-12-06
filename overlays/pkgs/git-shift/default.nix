@@ -1,9 +1,10 @@
-{ stdenv
-, lib
-, fetchFromGitHub
-, makeWrapper
-, git
-, perlPackages
+{
+  stdenv,
+  lib,
+  fetchFromGitHub,
+  makeWrapper,
+  git,
+  perlPackages,
 }:
 
 stdenv.mkDerivation {

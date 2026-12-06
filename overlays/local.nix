@@ -1,17 +1,17 @@
 final: prev:
 
 {
-  cdargs = final.callPackage ./pkgs/cdargs {};
+  cdargs = final.callPackage ./pkgs/cdargs { };
 
-  fontin = final.callPackage ./pkgs/fontin {};
+  fontin = final.callPackage ./pkgs/fontin { };
 
-  git-diff-image = final.callPackage ./pkgs/git-diff-image {};
+  git-diff-image = final.callPackage ./pkgs/git-diff-image { };
 
-  git-redate = final.callPackage ./pkgs/git-redate {};
+  git-redate = final.callPackage ./pkgs/git-redate { };
 
-  git-shift = final.callPackage ./pkgs/git-shift {};
+  git-shift = final.callPackage ./pkgs/git-shift { };
 
-  ran = final.callPackage ./pkgs/ran  {};
+  ran = final.callPackage ./pkgs/ran { };
 
-  ripme = final.callPackage ./pkgs/ripme {};
+  ripme = final.callPackage ./pkgs/ripme { };
 }

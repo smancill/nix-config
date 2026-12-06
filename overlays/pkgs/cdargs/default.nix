@@ -1,4 +1,12 @@
-{ stdenv, lib, fetchFromGitHub, meson, ninja, pkg-config, ncurses }:
+{
+  stdenv,
+  lib,
+  fetchFromGitHub,
+  meson,
+  ninja,
+  pkg-config,
+  ncurses,
+}:
 
 stdenv.mkDerivation rec {
   pname = "cdargs";
@@ -17,7 +25,11 @@ stdenv.mkDerivation rec {
     ./03-fix-zsh-completion.patch
   ];
 
-  nativeBuildInputs = [ meson ninja pkg-config ];
+  nativeBuildInputs = [
+    meson
+    ninja
+    pkg-config
+  ];
 
   buildInputs = [ ncurses ];
 
@@ -25,7 +37,10 @@ stdenv.mkDerivation rec {
     install -D ../contrib/cdargs-bash.sh $out/share/cdargs/cdargs-bash.sh
   '';
 
-  outputs = [ "out" "man" ];
+  outputs = [
+    "out"
+    "man"
+  ];
 
   meta = with lib; {
     description = "Directory bookmarking system and enhanced cd utilities";

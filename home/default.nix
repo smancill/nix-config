@@ -1,4 +1,9 @@
-{ lib, pkgs, unstable, ... }:
+{
+  lib,
+  pkgs,
+  unstable,
+  ...
+}:
 
 {
   home.stateVersion = "26.05";
@@ -131,13 +136,15 @@
     pkgs.zip
     pkgs.zsh-completions
     pkgs.zstd
-  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     pkgs.iterm2
     pkgs.pinentry_mac
     pkgs.syncthing-macos
     pkgs.the-unarchiver
     pkgs.xquartz
-  ] ++ [
+  ]
+  ++ [
     unstable.devenv
     unstable.neovim
     unstable.nixpkgs-review
@@ -146,13 +153,16 @@
     unstable.tinymist
     unstable.typst
     unstable.vim
-  ] ++ [
+  ]
+  ++ [
     unstable.sigil
     unstable.yacreader
     unstable.zathura
-  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     unstable.alt-tab-macos
-  ] ++ [
+  ]
+  ++ [
     pkgs.cdargs
     pkgs.git-diff-image
     pkgs.git-shift
@@ -169,7 +179,7 @@
     '';
 
     activation = {
-      create-aspell-data-dir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      create-aspell-data-dir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         mkdir -p ~/.local/share/aspell
       '';
     };
@@ -195,7 +205,7 @@
   # GnuPG
   home.activation = {
     # Need to kill gpg-agent from previous generation
-    kill-gpg-agent = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    kill-gpg-agent = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       if /usr/bin/pgrep -x gpg-agent; then
           /usr/bin/pkill -x gpg-agent
       fi

@@ -1,4 +1,12 @@
-{ config, lib, pkgs, inputs, username, hostname, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  username,
+  hostname,
+  ...
+}:
 
 {
   imports = [
@@ -24,8 +32,7 @@
       '')
     ];
 
-    systemPath = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64
-      (lib.mkOrder 1100 [ "/opt/homebrew/bin" ]);
+    systemPath = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (lib.mkOrder 1100 [ "/opt/homebrew/bin" ]);
 
     variables = {
       EDITOR = "vim";
@@ -53,7 +60,8 @@
       keep-derivations = true
       keep-outputs = true
       use-xdg-base-directories = true
-    '' + lib.optionalString pkgs.stdenv.hostPlatform.isAarch64 ''
+    ''
+    + lib.optionalString pkgs.stdenv.hostPlatform.isAarch64 ''
       extra-platforms = x86_64-darwin aarch64-darwin
     '';
 
@@ -117,7 +125,7 @@
       NSDocumentSaveNewDocumentsToCloud = false;
       NSNavPanelExpandedStateForSaveMode = true;
       NSNavPanelExpandedStateForSaveMode2 = true;
-      NSScrollAnimationEnabled = false;  # smooth scrolling
+      NSScrollAnimationEnabled = false; # smooth scrolling
       NSTableViewDefaultSizeMode = 1;
       NSTextShowsControlCharacters = false;
       NSUseAnimatedFocusRing = false;
@@ -130,7 +138,6 @@
       "com.apple.sound.beep.volume" = 0.0;
       "com.apple.swipescrolldirection" = false;
     };
-
 
     controlcenter = {
       Bluetooth = true;

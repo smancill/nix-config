@@ -1,37 +1,50 @@
 final: prev:
 
 let
-  overridePriority = pkg: priority: pkg.overrideAttrs (oldAttrs: {
-      meta = oldAttrs.meta // { priority = priority; };
-    }
-  );
+  overridePriority =
+    pkg: priority:
+    pkg.overrideAttrs (oldAttrs: {
+      meta = oldAttrs.meta // {
+        priority = priority;
+      };
+    });
 
-  overrideOutputs = pkg: outputs: pkg.overrideAttrs (oldAttrs: {
-      meta = oldAttrs.meta // { outputsToInstall = outputs; };
-    }
-  );
+  overrideOutputs =
+    pkg: outputs:
+    pkg.overrideAttrs (oldAttrs: {
+      meta = oldAttrs.meta // {
+        outputsToInstall = outputs;
+      };
+    });
 
-  gnu = let
-    gnuWrapper = orig: binaries:
-      final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
-        mkdir -p $out/bin
-        man=${if orig ? man then orig.man else orig}
-        for i in ${binaries}; do
-            ln -s ${orig}/bin/$i $out/bin/g$i
-            if [ -f $man/share/man/man1/$i.1.gz ]; then
-                mkdir -p $out/share/man/man1
-                ln -s $man/share/man/man1/$i.1.gz $out/share/man/man1/g$i.1.gz
-            elif [ -f $man/share/man/man5/$i.5.gz ]; then
-                mkdir -p $out/share/man/man5
-                ln -s $man/share/man/man5/$i.5.gz $out/share/man/man5/g$i.5.gz
-            fi
-        done
-      '';
-    in {
+  gnu =
+    let
+      gnuWrapper =
+        orig: binaries:
+        final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
+          mkdir -p $out/bin
+          man=${if orig ? man then orig.man else orig}
+          for i in ${binaries}; do
+              ln -s ${orig}/bin/$i $out/bin/g$i
+              if [ -f $man/share/man/man1/$i.1.gz ]; then
+                  mkdir -p $out/share/man/man1
+                  ln -s $man/share/man/man1/$i.1.gz $out/share/man/man1/g$i.1.gz
+              elif [ -f $man/share/man/man5/$i.5.gz ]; then
+                  mkdir -p $out/share/man/man5
+                  ln -s $man/share/man/man5/$i.5.gz $out/share/man/man5/g$i.5.gz
+              fi
+          done
+        '';
+    in
+    {
       # TODO: fix
       awk = final.gawkInteractive;
 
-      coreutils = let full = final.coreutils-full; pref = final.coreutils-prefixed; in
+      coreutils =
+        let
+          full = final.coreutils-full;
+          pref = final.coreutils-prefixed;
+        in
         final.runCommand "coreutils-wrapped-${pref.version}" { } ''
           mkdir -p $out/bin $out/share/man/man1
           for i in ${pref}/bin/*; do
@@ -148,7 +161,7 @@ in
     postPatch = ''
       substituteInPlace atool \
           --replace-fail "'.'.''$::PROGRAM.'rc';" "'.config/'.''$::PROGRAM.'/'.''$::PROGRAM.'rc';"
-      '';
+    '';
     postInstall = ''
       mkdir -p $out/etc
       cat << EOF > $out/etc/atool.conf
@@ -158,11 +171,14 @@ in
       path_tar ${final.gnutar}/bin/tar
       path_xargs ${final.findutils}/bin/xargs
       EOF
-      '';
-    desktopItems = [];
+    '';
+    desktopItems = [ ];
   });
 
-  fzf = let orig = prev.fzf; in
+  fzf =
+    let
+      orig = prev.fzf;
+    in
     final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
       # Link binaries
       mkdir -p $out/bin $out/share/man/man1
@@ -206,7 +222,7 @@ in
     postPatch = ''
       substituteInPlace _gradle \
           --replace 'cache_dir="$HOME/.gradle/completion"' 'cache_dir="''${GRADLE_USER_HOME:-HOME/.gradle}/completion"'
-      '';
+    '';
   });
 
   texlive-minimal = overridePriority latexPackages.texlive 4;
