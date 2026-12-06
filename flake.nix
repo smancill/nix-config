@@ -30,12 +30,12 @@
       darwinConfigurations.macbook-pro-intel = nix-darwin.lib.darwinSystem {
         system = "x86_64-darwin";
         modules = [
-          ./darwin.nix
+          ./system/darwin.nix
           home-manager.darwinModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.${username} = import ./home;
+            home-manager.users.${username} = import ./home/darwin.nix;
             home-manager.extraSpecialArgs = {
               unstable = import nixpkgs-unstable {
                 system = "x86_64-darwin";
@@ -59,12 +59,12 @@
       darwinConfigurations.macbook-pro-m4 = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         modules = [
-          ./darwin.nix
+          ./system/darwin.nix
           home-manager.darwinModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.${username} = import ./home;
+            home-manager.users.${username} = import ./home/darwin.nix;
             home-manager.extraSpecialArgs = {
               unstable = import nixpkgs-unstable {
                 system = "aarch64-darwin";

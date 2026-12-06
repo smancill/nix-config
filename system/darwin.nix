@@ -53,7 +53,9 @@
   };
 
   nix = {
-    channel.enable = false;
+    channel = {
+      enable = false;
+    };
 
     extraOptions = ''
       experimental-features = nix-command flakes
@@ -219,10 +221,10 @@
     remapCapsLockToControl = true;
   };
 
+  system.primaryUser = "${username}";
+
   # Set Git commit hash for darwin-version.
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
-
-  system.primaryUser = "${username}";
 
   # Used for backwards compatibility, please read the changelog before changing.
   # $ darwin-rebuild changelog
@@ -230,8 +232,8 @@
 
   time.timeZone = "America/Santiago";
 
-  users = {
-    users.${username} = {
+  users.users = {
+    ${username} = {
       shell = pkgs.zsh;
       home = "/Users/${username}";
     };
