@@ -25,10 +25,21 @@ $ sudo darwin-rebuild switch --flake .#macbook-pro-m4
 
 ## Linux
 
-TODO
+Install [NixOS][nixos-manual] and enable flakes in `configuration.nix`:
+
+```
+nix.settings.experimental-features = [ "nix-command" "flakes" ];
+```
+
+Apply the configuration to the system:
+
+```
+$ sudo nixos-rebuild --flake .#macbook-pro-intel switch
+```
 
 
 [nix]: https://nixos.org
+[nixos-manual]: https://nixos.org/manual/nixos/stable
 [determinate-installer]: https://github.com/DeterminateSystems/nix-installer
 [nix-darwin]: https://github.com/LnL7/nix-darwin/blob/master/README.md
 [home-manager]: https://github.com/nix-community/home-manager
