@@ -74,7 +74,7 @@
 
     registry = {
       system.flake = inputs.self;
-      nixpkgs.flake = inputs.nixpkgs;
+      nixpkgs.flake = inputs.nixpkgs-darwin;
       unstable.flake = inputs.nixpkgs-unstable;
     };
 
