@@ -79,6 +79,7 @@
     };
 
     settings = {
+      cores = 10;
       trusted-users = [ username ];
     };
   };
@@ -142,10 +143,16 @@
     };
 
     controlcenter = {
+      AirDrop = false;
       Bluetooth = true;
       FocusModes = false;
       NowPlaying = false;
       Sound = true;
+    };
+
+    desktopservices = {
+      DSDontWriteNetworkStores = true;
+      DSDontWriteUSBStores = true;
     };
 
     dock = {
@@ -161,7 +168,7 @@
       show-process-indicators = true;
       show-recents = false;
       showhidden = true;
-      tilesize = if pkgs.stdenv.hostPlatform.isAarch64 then 52 else 46;
+      tilesize = 46;
     };
 
     finder = {
@@ -190,6 +197,7 @@
     screencapture = {
       disable-shadow = true;
       include-date = false;
+      save-selections = true;
       show-thumbnail = true;
       type = "png";
       location = "~/Downloads";
