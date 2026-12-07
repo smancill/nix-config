@@ -13,13 +13,13 @@ $ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/ni
 Install [nix-darwin][nix-darwin] and the configuration:
 
 ```
-$ sudo nix run nix-darwin/nix-darwin-25.11#darwin-rebuild -- switch --flake .#<name>
+$ sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake .#macbook-pro-m4
 ```
 
 Apply changes to the system:
 
 ```
-$ sudo darwin-rebuild switch --flake .#<name>
+$ sudo darwin-rebuild switch --flake .#macbook-pro-m4
 ```
 
 
