@@ -177,7 +177,7 @@ in
     let
       orig = prev.fzf;
     in
-    final.runCommand "${orig.pname}-wrapped-${orig.version}" { } ''
+    final.runCommand "${orig.pname}-wrapped-${orig.version}" { version = orig.version; } ''
       # Link binaries
       mkdir -p $out/bin $out/share/man/man1
       for i in fzf fzf-tmux; do
