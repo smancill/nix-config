@@ -24,6 +24,25 @@ in
       zsh
     ];
 
+    interactiveShellInit = ''
+      # less colors for man pages
+      export LESS_TERMCAP_mb=$'\e[01;94m'       # begin blinking
+      export LESS_TERMCAP_md=$'\e[01;94m'       # begin bold
+      export LESS_TERMCAP_me=$'\e[0m'           # end mode
+      export LESS_TERMCAP_us=$'\e[01;91m'       # begin underline
+      export LESS_TERMCAP_ue=$'\e[0m'           # end underline
+    '';
+
+    shellAliases = {
+        ls = "ls -G -v";
+        dir = "dir -G";
+        vdir = "vdir -G";
+        grep = "grep --color=auto";
+        fgrep = "fgrep --color=auto";
+        egrep = "egrep --color=auto";
+        sudo = "sudo ";
+    };
+
     systemPackages = with pkgs; [
       (pkgs.runCommand "zsh-fixed-man" { } ''
         mkdir -p $out/share/man/man1
@@ -39,6 +58,8 @@ in
 
     variables = {
       EDITOR = "vim";
+      LSCOLORS = "ExGxbxdxcxegedAbAgacad";
+      MAKEFLAGS = "-j${lib.toString cores}";
       VISUAL = "vim";
     };
   };

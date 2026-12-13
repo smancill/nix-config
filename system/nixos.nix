@@ -112,9 +112,28 @@ in
     promptInit = "";
   };
 
+  environment.interactiveShellInit = ''
+    # less colors for man pages
+    export LESS_TERMCAP_mb=$'\e[01;94m'       # begin blinking
+    export LESS_TERMCAP_md=$'\e[01;94m'       # begin bold
+    export LESS_TERMCAP_me=$'\e[0m'           # end mode
+    export LESS_TERMCAP_us=$'\e[01;91m'       # begin underline
+    export LESS_TERMCAP_ue=$'\e[0m'           # end underline
+  '';
+
   environment.pathsToLink = [
     "/share/zsh"
   ];
+
+  environment.shellAliases = {
+    ls = "ls --literal --color=auto -v";
+    dir = "ls --literal --color=auto -v";
+    vdir = "ls --literal --color=auto -v";
+    grep = "grep --color=auto";
+    fgrep = "fgrep --color=auto";
+    egrep = "egrep --color=auto";
+    sudo = "sudo ";
+  };
 
   environment.shells = with pkgs; [
     bashInteractive
@@ -137,10 +156,7 @@ in
   environment.variables = {
     EDITOR = "vim";
     VISUAL = "vim";
-    XDG_CACHE_HOME = "$HOME/.cache";
-    XDG_CONFIG_HOME = "$HOME/.config";
-    XDG_DATA_HOME = "$HOME/.local/share";
-    XDG_STATE_HOME = "$HOME/.local/state";
+    MAKEFLAGS = "-j${lib.toString cores}";
   };
 
   fonts.packages = [

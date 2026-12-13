@@ -1,6 +1,15 @@
 { pkgs, lib, ... }:
 
 {
+  environment = {
+    variables = {
+      HOMEBREW_NO_AUTO_UPDATE = "1";
+      HOMEBREW_NO_ANALYTICS = "1";
+      HOMEBREW_NO_GITHUB_API = "1";
+      HOMEBREW_MAKE_JOBS = "10";
+    };
+  };
+
   homebrew = {
     enable = true;
 

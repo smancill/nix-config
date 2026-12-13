@@ -6,22 +6,65 @@
 }:
 
 {
+  imports = [
+    ./config/common.nix
+    ./programs/asciinema.nix
+    ./programs/aspell.nix
+    ./programs/atool.nix
+    ./programs/bash.nix
+    ./programs/bmon.nix
+    ./programs/ccache.nix
+    ./programs/cdargs.nix
+    ./programs/colordiff.nix
+    ./programs/dircolors.nix
+    ./programs/direnv.nix
+    ./programs/faketime.nix
+    ./programs/fd.nix
+    ./programs/fzf.nix
+    ./programs/gcal.nix
+    ./programs/gh.nix
+    ./programs/ghostty.nix
+    ./programs/git.nix
+    ./programs/gnupg.nix
+    ./programs/gopass.nix
+    ./programs/gradle.nix
+    ./programs/gzip.nix
+    ./programs/ipython.nix
+    ./programs/jq.nix
+    ./programs/ledger.nix
+    ./programs/less.nix
+    ./programs/lftp.nix
+    ./programs/man.nix
+    ./programs/mpd.nix
+    ./programs/mpv.nix
+    ./programs/ncdu.nix
+    ./programs/ncmpcpp.nix
+    ./programs/nix.nix
+    ./programs/pipx.nix
+    ./programs/python-dev.nix
+    ./programs/python-dev.nix
+    ./programs/python.nix
+    ./programs/qalculate.nix
+    ./programs/ranger.nix
+    ./programs/readline.nix
+    ./programs/ripgrep.nix
+    ./programs/stgit.nix
+    ./programs/tig.nix
+    ./programs/tmux.nix
+    ./programs/wget.nix
+    ./programs/zathura.nix
+    ./programs/zsh.nix
+  ];
 
   home.packages = [
     pkgs.age
     pkgs.ansible
     pkgs.ant
     pkgs.ascii
-    pkgs.asciinema
-    pkgs.aspellWithDicts
-    pkgs.atool
-    pkgs.bmon
     pkgs.brave
     pkgs.bzip2
-    pkgs.ccache
     pkgs.checkbashisms
     pkgs.cloc
-    pkgs.colordiff
     pkgs.cookiecutter
     pkgs.cuetools
     pkgs.devenv
@@ -29,16 +72,10 @@
     pkgs.ditaa
     pkgs.doitlive
     pkgs.dos2unix
-    pkgs.fd
     pkgs.ffmpeg
     pkgs.flac
-    pkgs.fzf
-    pkgs.gcal
-    pkgs.gh
     pkgs.ghostscript
     pkgs.git-extras
-    pkgs.git-when-merged
-    pkgs.gitFull
     pkgs.gnu-wrapped.awk
     pkgs.gnu-wrapped.coreutils
     pkgs.gnu-wrapped.diffutils
@@ -48,14 +85,9 @@
     pkgs.gnu-wrapped.man-db
     pkgs.gnu-wrapped.sed
     pkgs.gnu-wrapped.tar
-    pkgs.gnupg
     pkgs.gnuplot
     pkgs.google-chrome
-    pkgs.gopass
-    pkgs.gradle
-    pkgs.gradle-completion
     pkgs.graphviz
-    pkgs.gzip
     pkgs.harper
     pkgs.hledger
     pkgs.htop
@@ -64,30 +96,14 @@
     pkgs.imagemagick
     pkgs.intellij-idea
     pkgs.iperf
-    pkgs.jq
-    pkgs.ledger
-    pkgs.less
-    pkgs.lftp
-    pkgs.libfaketime
-    pkgs.libqalculate
     pkgs.lzip
     pkgs.maven
     pkgs.mediainfo
     pkgs.meson
     pkgs.mkvtoolnix
-    pkgs.mpd
-    pkgs.mpv
     pkgs.mr
-    pkgs.mypy
-    pkgs.ncdu
-    pkgs.ncmpcpp
     pkgs.ninja
     pkgs.niv
-    pkgs.nix-tree
-    pkgs.nix-update
-    pkgs.nix-zsh-completions
-    pkgs.nixfmt
-    pkgs.nixpkgs-review
     pkgs.nmap
     pkgs.openssh
     pkgs.p7zip
@@ -102,43 +118,30 @@
     pkgs.proton-vpn
     pkgs.pstree
     pkgs.pv
-    pkgs.python3
-    pkgs.python3Packages.ipython
-    pkgs.python3Packages.pipx
     pkgs.qpdf
-    pkgs.ranger
     pkgs.rar
     pkgs.rename
-    pkgs.ripgrep
     pkgs.rsync
-    pkgs.ruff
     pkgs.sc-im
     pkgs.sd
     pkgs.shellcheck
     pkgs.shntool
     pkgs.sigil
     pkgs.srm
-    pkgs.stgit
     pkgs.stockfish
     pkgs.stow
     pkgs.texlive-minimal
-    pkgs.tig
-    pkgs.tmux
     pkgs.transmission_4
     pkgs.tree
     pkgs.universal-ctags
     pkgs.unzip
-    pkgs.uv
     pkgs.w3m
     pkgs.wdiff
-    pkgs.wget
     pkgs.wgetpaste
     pkgs.xz
     pkgs.yacreader
     pkgs.yt-dlp
-    pkgs.zathura
     pkgs.zip
-    pkgs.zsh-completions
     pkgs.zstd
   ]
   ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
@@ -156,54 +159,10 @@
     unstable.vim
   ]
   ++ [
-    pkgs.cdargs
     pkgs.git-diff-image
-    pkgs.git-shift
     pkgs.ran
     pkgs.ripme
   ];
-
-  # Aspell
-  home = {
-    file.".config/aspell/aspell.conf".text = ''
-      data-dir ${pkgs.aspellWithDicts}/lib/aspell
-      personal .local/share/aspell/<lang>.pws
-      repl .local/share/aspell/<lang>.prepl
-    '';
-
-    activation = {
-      create-aspell-data-dir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        mkdir -p ~/.local/share/aspell
-      '';
-    };
-  };
-
-  # Direnv
-  programs.direnv = {
-    enable = true;
-    nix-direnv = {
-      enable = true;
-      package = pkgs.nix-direnv;
-    };
-  };
-
-  # Git
-  home.file.".local/bin/diff-highlight" = {
-    source = "${pkgs.git}/share/git/contrib/diff-highlight/diff-highlight";
-  };
-  home.file.".local/bin/git-jump" = {
-    source = "${pkgs.git}/share/git/contrib/git-jump/git-jump";
-  };
-
-  # GnuPG
-  home.activation = {
-    # Need to kill gpg-agent from previous generation
-    kill-gpg-agent = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if /usr/bin/pgrep -x gpg-agent; then
-          /usr/bin/pkill -x gpg-agent
-      fi
-    '';
-  };
 
   # Shell
   home.file.".hushlogin" = {
@@ -212,5 +171,14 @@
 
   home.preferXdgDirectories = true;
 
+  home.sessionPath = lib.mkBefore [ "$HOME/bin" "$HOME/.local/bin" ];
+
+  home.sessionVariables = {
+    COLORFGBG = "15;0";
+    COPYFILE_DISABLE = 1;
+  };
+
   home.stateVersion = "26.11";
+
+  xdg.enable = true;
 }

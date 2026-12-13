@@ -1,0 +1,47 @@
+#!/bin/sh
+
+current_branch=$(git rev-parse --abbrev-ref @)
+default_branch=$(git default)
+
+echo ">>> Fetching remote branches..."
+git fetch --prune
+
+local_rev=$(git rev-parse "${default_branch}")
+remote_rev=$(git rev-parse "${default_branch}@{u}")
+base_rev=$(git merge-base "${default_branch}" "${default_branch}@{u}")
+
+if [ "${local_rev}" = "${remote_rev}" ]; then
+    echo ">>> ${default_branch} is up-to-date"
+    exit 0
+fi
+
+if [ "${base_rev}" = "${remote_rev}" ]; then
+    echo ">>> ${default_branch} is ahead"
+    exit 0
+fi
+
+has_stash=0
+if git status --porcelain | grep -q '^.'; then
+    echo ">>> Saving working directory..."
+    if git stash push --include-untracked --message "git-update on $(date)"; then
+        has_stash=1
+    fi
+fi
+
+echo ">>> Updating ${default_branch} branch..."
+if [ "${current_branch}" != "${default_branch}" ]; then
+    git checkout -q "${default_branch}"
+fi
+if [ "${base_rev}" = "${local_rev}" ]; then
+    git merge --ff-only  # default_branch branch is behind
+else
+    git rebase  # default_branch branch has diverged
+fi
+
+if [ "${current_branch}" != "${default_branch}" ]; then
+    git checkout -q "${current_branch}"
+fi
+if [ "$has_stash" -eq 1 ]; then
+    echo ">>> Restoring working directory..."
+    git -c status.short=true stash pop
+fi

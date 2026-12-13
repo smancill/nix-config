@@ -1,33 +1,47 @@
 { lib, pkgs, unstable, ... }:
 
 {
+  imports = [
+    ./config/common.nix
+    ./programs/atool.nix
+    ./programs/bash.nix
+    ./programs/bmon.nix
+    ./programs/cdargs.nix
+    ./programs/dircolors.nix
+    ./programs/direnv.nix
+    ./programs/fd.nix
+    ./programs/fzf.nix
+    ./programs/gcal.nix
+    ./programs/gh.nix
+    ./programs/git.nix
+    ./programs/gzip.nix
+    ./programs/jq.nix
+    ./programs/less.nix
+    ./programs/man.nix
+    ./programs/mpv.nix
+    ./programs/ncdu.nix
+    ./programs/nix.nix
+    ./programs/python.nix
+    ./programs/ranger.nix
+    ./programs/readline.nix
+    ./programs/ripgrep.nix
+    ./programs/stgit.nix
+    ./programs/tig.nix
+    ./programs/tmux.nix
+    ./programs/wget.nix
+    ./programs/zathura.nix
+    ./programs/zsh.nix
+  ];
   home.packages = [
-    pkgs.atool
     pkgs.bzip2
     pkgs.curl
-    pkgs.fd
-    pkgs.fzf
-    pkgs.gcal
-    pkgs.gh
-    pkgs.gzip
-    pkgs.jq
-    pkgs.less
-    pkgs.mpv
-    pkgs.nixfmt
-    pkgs.python3
     pkgs.rar
-    pkgs.ripgrep
     pkgs.rsync
     pkgs.stow
-    pkgs.tig
-    pkgs.tmux
     pkgs.transmission_4-qt
-    pkgs.tree
     pkgs.unzip
-    pkgs.wget
     pkgs.xz
     pkgs.zip
-    pkgs.zsh-completions
     pkgs.zstd
   ] ++ [
     unstable.neovim
@@ -36,26 +50,15 @@
     pkgs.ran
   ];
 
-  # Direnv
-  programs.direnv = {
-    enable = true;
-    nix-direnv = {
-      enable = true;
-      package = pkgs.nix-direnv;
-    };
-  };
-
-  # Git
-  home = {
-    file.".local/bin/diff-highlight" = {
-      source = "${pkgs.git}/share/git/contrib/diff-highlight/diff-highlight";
-    };
-    file.".local/bin/git-jump" = {
-      source = "${pkgs.git}/share/git/contrib/git-jump/git-jump";
-    };
-  };
-
   home.preferXdgDirectories = true;
 
+  home.sessionPath = lib.mkBefore [ "$HOME/bin" "$HOME/.local/bin" ];
+
+  home.sessionVariables = {
+    COLORFGBG = "15;0";
+  };
+
   home.stateVersion = "26.11";
+
+  xdg.enable = true;
 }
