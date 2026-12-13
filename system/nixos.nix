@@ -117,10 +117,18 @@ in
     zsh
   ];
 
-  environment.systemPackages = with pkgs; [
-    ncdu
-    ranger
-  ];
+  environment.systemPackages =
+    with pkgs;
+    [
+      ncdu
+      ranger
+    ]
+    ++ lib.optionals config.services.xserver.enable [
+      xclip
+    ]
+    ++ lib.optionals config.services.desktopManager.cosmic.enable [
+      wl-clipboard
+    ];
 
   environment.variables = {
     EDITOR = "vim";
