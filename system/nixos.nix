@@ -112,6 +112,10 @@ in
     promptInit = "";
   };
 
+  environment.pathsToLink = [
+    "/share/zsh"
+  ];
+
   environment.shells = with pkgs; [
     bashInteractive
     zsh
