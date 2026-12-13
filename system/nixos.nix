@@ -1,5 +1,8 @@
 { config, lib, pkgs, inputs, username, hostname, ... }:
 
+let
+  cores = 8;
+in
 {
   imports = [
     ./hardware/mbp-intel.nix
@@ -152,7 +155,7 @@
 
   nix = {
     settings = {
-      cores = 8;
+      cores = cores;
       experimental-features = [ "nix-command" "flakes" ];
       keep-derivations = true;
       keep-outputs = true;

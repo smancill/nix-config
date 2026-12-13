@@ -6,9 +6,6 @@
 }:
 
 {
-  home.stateVersion = "26.11";
-
-  home.preferXdgDirectories = true;
 
   home.packages = [
     pkgs.age
@@ -212,4 +209,8 @@
   home.file.".hushlogin" = {
     text = "";
   };
+
+  home.preferXdgDirectories = true;
+
+  home.stateVersion = "26.11";
 }

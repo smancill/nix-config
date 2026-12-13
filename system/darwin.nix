@@ -8,6 +8,9 @@
   ...
 }:
 
+let
+  cores = 10;
+in
 {
   imports = [
     ./brew.nix
@@ -79,7 +82,7 @@
     };
 
     settings = {
-      cores = 10;
+      cores = cores;
       trusted-users = [ username ];
     };
   };
@@ -90,8 +93,8 @@
       allowSignedApp = true;
       enable = true;
     };
-    computerName = "${hostname}";
-    hostName = "${hostname}";
+    computerName = hostname;
+    hostName = hostname;
     knownNetworkServices = [
       "Wi-Fi"
     ];
@@ -229,7 +232,7 @@
     remapCapsLockToControl = true;
   };
 
-  system.primaryUser = "${username}";
+  system.primaryUser = username;
 
   # Set Git commit hash for darwin-version.
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
