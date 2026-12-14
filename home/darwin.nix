@@ -49,6 +49,7 @@
     ./programs/readline.nix
     ./programs/ripgrep.nix
     ./programs/stgit.nix
+    ./programs/texlive.nix
     ./programs/tig.nix
     ./programs/tmux.nix
     ./programs/wget.nix
@@ -130,7 +131,6 @@
     pkgs.srm
     pkgs.stockfish
     pkgs.stow
-    pkgs.texlive-minimal
     pkgs.transmission_4
     pkgs.tree
     pkgs.universal-ctags
