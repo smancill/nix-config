@@ -5,9 +5,19 @@
   ...
 }:
 
+let
+  aspellWithDicts = pkgs.symlinkJoin {
+    name = "aspellWithDicts-${pkgs.aspell.version}";
+    paths = [
+      pkgs.aspell
+      pkgs.aspellDicts.en
+      pkgs.aspellDicts.es
+    ];
+  };
+in
 {
   home.packages = [
-    pkgs.aspellWithDicts
+    aspellWithDicts
   ];
 
   home.activation = {
@@ -21,7 +31,7 @@
   };
 
   xdg.configFile."aspell/aspell.conf".text = ''
-    data-dir ${pkgs.aspellWithDicts}/lib/aspell
+    data-dir ${aspellWithDicts}/lib/aspell
     personal ${config.xdg.dataHome}/aspell/<lang>.pws
     repl ${config.xdg.dataHome}/aspell/<lang>.prepl
   '';

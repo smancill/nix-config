@@ -78,15 +78,6 @@ let
     };
 in
 {
-  aspellWithDicts = final.symlinkJoin {
-    name = "aspellWithDicts-${final.aspell.version}";
-    paths = [
-      final.aspell
-      final.aspellDicts.en
-      final.aspellDicts.es
-    ];
-  };
-
   atool = prev.atool.overrideAttrs (oldAttrs: {
     patches = [
       (final.fetchpatch {
