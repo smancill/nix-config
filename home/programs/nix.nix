@@ -9,6 +9,7 @@ let
 in
 {
   home.packages = [
+    pkgs.nh
     pkgs.nix-tree
     pkgs.nix-update
     pkgs.nixfmt
