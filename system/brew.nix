@@ -16,8 +16,7 @@
     brews = [ ];
 
     casks = [
-      "balenaetcher"
-      "chessx"
+      "etcher"
       "dropbox"
       "emacs-mac"
       "firefox"
@@ -28,17 +27,9 @@
       "transmission"
       "tuxera-ntfs"
     ]
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
-    ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
       "calibre"
-      "docker-desktop"
       "ghostty"
-      "podman-desktop"
-    ]
-    ++ [
-      "omnissa-horizon-client"
-      "zoom"
     ];
 
     global = {
