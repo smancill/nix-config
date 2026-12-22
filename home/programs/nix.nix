@@ -26,21 +26,21 @@ in
   programs.zsh = {
     siteFunctions = {
       ndeps = ''
-        local path=$1
-        if [ ! -r "$path" ]; then
-            path=$(unalias "$path" >/dev/null 2>&1; whence -p "$1")
+        local target=$1
+        if [ ! -r "$target" ]; then
+            target=$(unalias "$target" >/dev/null 2>&1; whence -p "$1")
         fi
-        path=$(realpath "$path")
-        nix-store --query --references "$path"
+        target=$(realpath "$target")
+        nix-store --query --references "$target"
       '';
 
       nrdeps = ''
-        local path=$1
-        if [ ! -r "$path" ]; then
-            path=$(unalias "$path" >/dev/null 2>&1; whence -p "$1")
+        local target=$1
+        if [ ! -r "$target" ]; then
+            target=$(unalias "$target" >/dev/null 2>&1; whence -p "$1")
         fi
-        path=$(realpath "$path")
-        nix-store --query --referrers "$path"
+        target=$(realpath "$target")
+        nix-store --query --referrers "$target"
       '';
 
       nbuild = ''
