@@ -186,7 +186,7 @@ in
       cores = cores;
       experimental-features = [ "nix-command" "flakes" ];
       keep-derivations = true;
-      keep-outputs = true;
+      keep-outputs = false;
       use-xdg-base-directories = true;
     };
     gc = {
