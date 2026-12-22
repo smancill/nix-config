@@ -22,20 +22,11 @@ in
   neovim = final.wrapNeovim final.neovim-unwrapped {
     withPython3 = true;
     withRuby = false;
-    withNodeJs = true;
+    withNodeJs = false;
   };
 
   vim = final.symlinkJoin {
     name = "vim-${vim-custom.version}";
     paths = [ vim-custom ];
-
-    # CoC support
-    buildInputs = [
-      final.makeWrapper
-      final.nodejs
-    ];
-    postBuild = ''
-      wrapProgram "$out/bin/vim" --prefix PATH : "${final.nodejs}/bin"
-    '';
   };
 }
